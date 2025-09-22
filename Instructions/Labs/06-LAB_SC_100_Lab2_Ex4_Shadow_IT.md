@@ -1,10 +1,4 @@
----
-    lab: 3
-    title: 'Exercise 4 - Shadow-IT'
----
-
-
-# Lab 2 - Exercise 4 - Shadow-IT
+# Shadow-IT
 
 Contoso's IT infrastructure has evolved over the past few decades, providing various server instances, applications, and services. Recently, the company has prioritized securing its environment by implementing Device Management, data governance, and Identity and Application Protection over the last two years. However, the process of restricting users to only specific applications deployed by the company has not yet been established, allowing users to install applications from various sources. As the organization's cyber security architect, your goal is to have a complete overview of all applications used by employees. Your protection measure is to block insecure applications in your environment. 
 
@@ -31,24 +25,23 @@ Defender for Cloud Apps is a security solution designed to address Shadow IT ris
 
 In order to control the use of application on users company owned devices you must integrate Defender for Endpoint with Defender for Cloud Apps.
 
-1. Sign-in to the Microsoft Defender portal **https://security.microsoft.com/** as Allan Deyoung using his administrator account **MOD Administrator**.
-2. In the Microsoft Defender portal, expand **Hunting** and select **Advanced Hunting**. Wait for the completion of the new spaces preparation.
-3. In the Microsoft Defender portal, in the left navigation page select **Settings**.
-4. On the **Settings** page select **Endpoints**.
-5. On the **Endpoints** page, under **General** select **Advanced features**.
-6. Enable **Microsoft Defender for Cloud Apps**.
-7. Select **Save preferences** at the bottom.
+1. Sign-in to the Microsoft Defender portal **`https://security.microsoft.com`** as Allan Deyoung using his administrator account **MOD Administrator**.
+1. In the Microsoft Defender portal, expand **Investigation & response** then expand **Hunting** and select **Advanced Hunting**. Wait for the completion of the new spaces preparation.  This step is only for the purpose of setting up the new spaces, there is no hunting in this step.
+1. In the Microsoft Defender portal, in the left navigation page expand **System** then select **Settings**.
+1. On the **Settings** page select **Endpoints**. NOTE: It can take anywhere from 10 minutes to 1 hour for this option to appear. If after 10 minutes, you don't see it, continue with another exercise and then come back to this step.
+1. Under **Endpoints**, select **Advanced features**. Scroll down until you see Microsoft Defender for Cloud Apps.  Select the slider to set it to **On**.
+1. At the bottom of the page, select **Save preferences**.
 
-You have successfully enabled Microsoft Defender for Cloud Apps for Endpoints. With this set-up all signals coming from Microsoft Defender for Endpoints are forwared to Defender for Cloud Apps giving you the ability to block unsecure applications. All applications tagged as **Unsanctoned** will now be blocked.
+You have successfully enabled Microsoft Defender for Cloud Apps for Endpoints. With this set-up all signals coming from Microsoft Defender for Endpoints are forwarded to Defender for Cloud Apps giving you the ability to block unsecure applications. All applications tagged as **Unsanctoned** will now be blocked.
 
-### Task 2: Investigate the Shadow-IT of Contoso Ltd.
+### Task 2: Investigate the Shadow-IT of Contoso Ltd
 
-In this task, you will analyse all the applications currently used in your company. You will take a closer look at various applications and their respective risk assessment as well as their assessment structure.
+In this task, you will analyze all the applications currently used in your company. You will take a closer look at various applications and their respective risk assessment as well as their assessment structure.
 
 1. You should still be logged into the Microsoft Defender portal **https://security.microsoft.com/**.
-2. In the Microsoft Defender portal, in the left navigation page expand **Cloud apps** and select **Cloud discovery**.
-3. On the **Cloud Discovery** page select **Discovered apps**.
-4. The **Discovered apps** blade displays all applications currently utilized within your organization. Explore multiple applications and their associated risk scores by selecting each respective application.
+1. In the Microsoft Defender portal, in the left navigation page expand **Cloud apps** and select **Cloud discovery**.
+1. On the **Cloud Discovery** page select **Discovered apps**.
+1. The **Discovered apps** blade displays all applications currently utilized within your organization. Explore multiple applications and their associated risk scores by selecting each respective application.
 
 > [!NOTE] Defender for Cloud Apps assesses risks by evaluating regulatory certification, industry standards, and best practices. The score reflects the maturity of the app's suitability for enterprise use. It calculates a total score for each app by averaging weighted subscores across various risk categories that include considerations for reliability.
 
@@ -59,14 +52,14 @@ You have successfully reviewed several applications that are currently used at C
 Once you have successfully gained an overview of the use of applications in your environment, your first remediation action is to block unsafe applications.
 
 1. You should still be logged into the Microsoft Defender portal **https://security.microsoft.com/**.
-2. In the Microsoft Defender portal, in the left navigation page expand **Cloud apps** and select **Cloud discovery**.
-3. On the **Cloud Discovery** page select **Discovered apps**.
-4. Set the filter for **Risk score** to 0 - 4.
-5. Select **Bulk selection** then select **All**.
-6. Select the three dots for **More actions**.
-7. Select **Tag as unsanctioned**.
-8. Select **Save**.
-   
+1. In the Microsoft Defender portal, in the left navigation page expand **Cloud apps** and select **Cloud discovery**.
+1. On the **Cloud Discovery** page select **Discovered apps**.
+1. Set the filter for **Risk score** to 0 - 4.
+1. Select **Bulk selection** then select **All**.
+1. Select the three dots for **More actions**.
+1. Select **Tag as unsanctioned**.
+1. Select **Save**.
+
 You have successfully blocked vulnerable applications from being used by users.
 
 ### Task 4: Block unsecure applicatons automatically
@@ -74,15 +67,15 @@ You have successfully blocked vulnerable applications from being used by users.
 In order to automatically block unsafe applications in the future, you will create a custom app discovery policy. This policy will tag unsafe applications as **Unsanctioned**. As you have integrated Defender for Endpoint with Defender for Cloud Apps, these applications will be blocked automatically.
 
 1. You should still be logged into the Microsoft Defender portal **https://security.microsoft.com/**.
-2. In the Microsoft Defender portal, in the left navigation page expand **Cloud apps** and select **Cloud discovery**.
-3. On the **Discovered apps** page select **+ New policy from search**.
-4. Enter the following information:
+1. In the Microsoft Defender portal, in the left navigation page expand **Cloud apps** and select **Cloud discovery**.
+1. On the **Discovered apps** page select **+ New policy from search**.
+1. Enter the following information:
     - **Policy Name**: Tag unsafe apps as unsanctioned
     - **Policy severity**: Medium
     - **Description for users**: Applications with a risk score of 4 or lower will be unsanctioned and blocked automatically.
-5. Under **Apps matching all of the following** add a filter and set it to **Risk score equals 0-4**.
-6. Under **Alerts** select **Create an alert for each matching event with the policy's severity** and set the value for **Daily alert limit per policy** to 5.
-7. Under **Governance actions** select **Tag app as unsanctioned**.
-8. Select **Create**.
+1. Under **Apps matching all of the following** add a filter and set it to **Risk score equals 0-4**.
+1. Under **Alerts** select **Create an alert for each matching event with the policy's severity** and set the value for **Daily alert limit per policy** to 5.
+1. Under **Governance actions** select **Tag app as unsanctioned**.
+1. Select **Create**.
 
 You have successfully created a policy to tag applications with a risk score of 5 or lower as unsanctioned.
